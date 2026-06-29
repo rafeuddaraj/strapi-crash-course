@@ -1,27 +1,25 @@
-import React, { useState, useEffect } from "react";
-import { Search, RotateCcw, FilterX } from "lucide-react";
-import { useStrapi } from "../context/StrapiContext";
-import ProductCard from "../components/ProductCard";
-import NeoInput from "../components/NeoInput";
+import { FilterX, RotateCcw, Search } from "lucide-react";
+import { useState } from "react";
 import NeoButton from "../components/NeoButton";
-import { mockCategories } from "../mockData";
+import NeoInput from "../components/NeoInput";
+import ProductCard from "../components/ProductCard";
+import { useStrapi } from "../context/StrapiContext";
+
+const categories = ["All", "Keyboards", "Audio", "Desk Setup", "Accessories"];
 
 const Directory = () => {
-  const { products, loading, getProducts } = useStrapi();
+  const { products, loading } = useStrapi();
   const [search, setSearch] = useState("");
   const [selectedCategory, setSelectedCategory] = useState("All");
-
-  useEffect(() => {
-    getProducts();
-  }, []);
 
   // Filter products locally based on category and search query
   const filteredProducts = products.filter((product) => {
     const matchesCategory =
-      selectedCategory === "All" || product.category === selectedCategory;
+      selectedCategory === "All" || 
+      product.category?.toLowerCase() === selectedCategory.toLowerCase();
     const matchesSearch =
-      product.name.toLowerCase().includes(search.toLowerCase()) ||
-      product.description.toLowerCase().includes(search.toLowerCase());
+      (product.name?.toLowerCase().includes(search.toLowerCase()) || false) ||
+      (product.description?.toLowerCase().includes(search.toLowerCase()) || false);
     return matchesCategory && matchesSearch;
   });
 
@@ -88,7 +86,7 @@ const Directory = () => {
 
         {/* Category Pill Buttons */}
         <div className="flex flex-wrap gap-2 border-t-2 border-dashed border-black pt-4">
-          {mockCategories.map((category) => {
+          {categories.map((category) => {
             const isActive = selectedCategory === category;
             return (
               <button

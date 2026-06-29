@@ -1,4 +1,4 @@
-import { createContext, useContext, useEffect, useState } from "react";
+import React, { createContext, useContext, useEffect, useState } from "react";
 import { mockProducts } from "../mockData";
 
 const StrapiContext = createContext(null);
@@ -6,38 +6,29 @@ const StrapiContext = createContext(null);
 export const StrapiProvider = ({ children }) => {
   const [products, setProducts] = useState([]);
   const [wishlist, setWishlist] = useState([]);
-  const [guestId, setGuestId] = useState("");
   const [loading, setLoading] = useState(false);
 
-  // Initialize Guest Session ID
-  useEffect(() => {
-    let storedGuestId = localStorage.getItem("pickhub_guest_id");
-    if (!storedGuestId) {
-      storedGuestId = `guest_${Math.random().toString(36).substring(2, 11)}`;
-      localStorage.setItem("pickhub_guest_id", storedGuestId);
+  const [guestId] = useState(() => {
+    let id = localStorage.getItem("pickhub_guest_id");
+    if (!id) {
+      id = `guest_${Math.random().toString(36).substring(2, 11)}`;
+      localStorage.setItem("pickhub_guest_id", id);
     }
-    setGuestId(storedGuestId);
-  }, []);
+    return id;
+  });
 
-  // Fetch Wishlist once guestId is loaded
-  useEffect(() => {
-    if (guestId) {
-      getWishlist();
-    }
-  }, [guestId]);
-
-  // Initial products fetch
+  // Load products and wishlist on start (only 1 useEffect)
   useEffect(() => {
     getProducts();
+    getWishlist();
   }, []);
 
-  // 1. Get all products catalog
+  // 1. Get all products catalog (mocked with network delay)
   const getProducts = async () => {
     setLoading(true);
     try {
       // Simulate network latency for catalog loading state
       await new Promise((resolve) => setTimeout(resolve, 600));
-
       setProducts(mockProducts);
     } catch (error) {
       console.error("Error fetching products:", error);
@@ -46,11 +37,9 @@ export const StrapiProvider = ({ children }) => {
     }
   };
 
-  // 2. Fetch Wishlist Items for Guest User
+  // 2. Fetch Wishlist Items for Guest User from localStorage
   const getWishlist = async () => {
-    if (!guestId) return;
     try {
-
       const localData = localStorage.getItem(`pickhub_wishlist_${guestId}`);
       const items = localData ? JSON.parse(localData) : [];
       setWishlist(items);
@@ -61,7 +50,6 @@ export const StrapiProvider = ({ children }) => {
 
   // 3. Add Item to Wishlist
   const addToWishlist = async (product) => {
-    if (!guestId) return;
     try {
       const currentWishlist = [...wishlist];
       if (!currentWishlist.some((item) => item.id === product.id)) {
@@ -76,7 +64,6 @@ export const StrapiProvider = ({ children }) => {
 
   // 4. Remove Item from Wishlist
   const removeFromWishlist = async (productId) => {
-    if (!guestId) return;
     try {
       const updated = wishlist.filter((item) => item.id !== productId);
       setWishlist(updated);
@@ -86,18 +73,6 @@ export const StrapiProvider = ({ children }) => {
     }
   };
 
-  // 5. Sync/Merge Wishlist (e.g. useful for post-login states or bulk updates)
-  const syncWishlistWithBackend = async (newItems) => {
-    if (!guestId) return;
-    try {
-      setWishlist(newItems);
-      localStorage.setItem(`pickhub_wishlist_${guestId}`, JSON.stringify(newItems));
-    } catch (error) {
-      console.error("Error syncing wishlist:", error);
-    }
-  };
-
-  // Helper function to check if item is wishlisted
   const isInWishlist = (productId) => {
     return wishlist.some((item) => item.id === productId);
   };
@@ -113,7 +88,6 @@ export const StrapiProvider = ({ children }) => {
         getWishlist,
         addToWishlist,
         removeFromWishlist,
-        syncWishlistWithBackend,
         isInWishlist,
       }}
     >
@@ -122,10 +96,4 @@ export const StrapiProvider = ({ children }) => {
   );
 };
 
-export const useStrapi = () => {
-  const context = useContext(StrapiContext);
-  if (!context) {
-    throw new Error("useStrapi must be used within a StrapiProvider");
-  }
-  return context;
-};
+export const useStrapi = () => useContext(StrapiContext);

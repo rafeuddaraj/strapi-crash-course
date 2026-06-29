@@ -1,4 +1,3 @@
-import React from "react";
 import { Link } from "react-router";
 import { HeartOff, ArrowLeft } from "lucide-react";
 import { useStrapi } from "../context/StrapiContext";
