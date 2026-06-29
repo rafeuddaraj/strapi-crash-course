@@ -10,7 +10,7 @@ const RootLayout = () => {
       <Navbar />
 
       {/* Main Content Render Layout */}
-      <main className="flex-grow max-w-7xl w-full mx-auto px-4 sm:px-8 py-8 md:py-12">
+      <main className="grow max-w-7xl w-full mx-auto px-4 sm:px-8 py-8 md:py-12">
         <Outlet />
       </main>
 

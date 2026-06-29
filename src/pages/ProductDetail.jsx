@@ -32,7 +32,7 @@ const ProductDetail = () => {
     return (
       <div className="bg-white border-4 border-black p-12 text-center shadow-neo-lg max-w-xl mx-auto space-y-6 my-12">
         <div className="mx-auto w-16 h-16 border-4 border-black bg-neo-pink flex items-center justify-center shadow-neo-sm">
-          <ShieldAlert className="w-8 h-8 stroke-[3] text-black" />
+          <ShieldAlert className="w-8 h-8 stroke-3 text-black" />
         </div>
         <div>
           <h3 className="font-display font-black text-2xl uppercase mb-2">
@@ -53,10 +53,10 @@ const ProductDetail = () => {
 
   // Category Colors matching our theme
   const categoryColors = {
-    Keyboards: "bg-neo-yellow",
-    Audio: "bg-neo-teal",
-    "Desk Setup": "bg-neo-pink",
-    Accessories: "bg-white",
+    keyboards: "bg-neo-yellow",
+    audio: "bg-neo-teal",
+    deskSetup: "bg-neo-pink",
+    accessories: "bg-white",
   };
   const badgeColor = categoryColors[product.category] || "bg-white";
 
@@ -68,7 +68,7 @@ const ProductDetail = () => {
           to="/"
           className="inline-flex items-center gap-2 border-3 border-black bg-white hover:bg-neo-gray px-4 py-2 font-display font-black text-sm uppercase shadow-neo-sm hover:translate-y-0.5 active:translate-y-1 transition-all"
         >
-          <ArrowLeft className="w-4 h-4 stroke-[3]" />
+          <ArrowLeft className="w-4 h-4 stroke-3" />
           <span>Back to Catalog</span>
         </Link>
       </div>
@@ -118,7 +118,7 @@ const ProductDetail = () => {
                 <ul className="grid grid-cols-1 sm:grid-cols-2 gap-2">
                   {product.features.map((feature, idx) => (
                     <li key={idx} className="flex items-center gap-2 font-sans font-bold text-sm">
-                      <CheckCircle2 className="w-5 h-5 text-neo-green stroke-[3] shrink-0" />
+                      <CheckCircle2 className="w-5 h-5 text-neo-green stroke-3 shrink-0" />
                       <span>{feature}</span>
                     </li>
                   ))}
@@ -136,7 +136,7 @@ const ProductDetail = () => {
               onClick={handleWishlistToggle}
               className="flex-1"
             >
-              <Heart className={`w-5 h-5 stroke-[3] ${wishlisted ? "fill-white text-white" : "text-black"}`} />
+              <Heart className={`w-5 h-5 stroke-3 ${wishlisted ? "fill-white text-white" : "text-black"}`} />
               <span>{wishlisted ? "Wishlisted" : "Add to Wishlist"}</span>
             </NeoButton>
 
@@ -148,7 +148,7 @@ const ProductDetail = () => {
               disabled={!product.inStock || ordered}
               onClick={handleOrder}
             >
-              <ShoppingBag className="w-5 h-5 stroke-[3]" />
+              <ShoppingBag className="w-5 h-5 stroke-3" />
               <span>{ordered ? "Processing Sample..." : product.inStock ? "Claim Sample" : "Unavailable"}</span>
             </NeoButton>
           </div>

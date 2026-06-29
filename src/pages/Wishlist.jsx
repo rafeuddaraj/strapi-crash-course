@@ -17,7 +17,7 @@ const Wishlist = () => {
         <div className="relative z-10">
           <div className="flex items-center gap-2 mb-3">
             <Link to="/" className="hover:underline flex items-center gap-1 font-display font-black text-xs uppercase text-black">
-              <ArrowLeft className="w-3.5 h-3.5 stroke-[3]" />
+              <ArrowLeft className="w-3.5 h-3.5 stroke-3" />
               <span>Back to Catalog</span>
             </Link>
           </div>
@@ -47,7 +47,7 @@ const Wishlist = () => {
           /* Empty Wishlist CTA */
           <div className="bg-white border-4 border-black p-12 text-center shadow-neo-lg max-w-xl mx-auto space-y-6">
             <div className="mx-auto w-16 h-16 border-4 border-black bg-neo-yellow flex items-center justify-center shadow-neo-sm">
-              <HeartOff className="w-8 h-8 stroke-[3] text-black" />
+              <HeartOff className="w-8 h-8 stroke-3 text-black" />
             </div>
             <div>
               <h3 className="font-display font-black text-2xl uppercase mb-2">

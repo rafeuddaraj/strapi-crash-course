@@ -35,7 +35,7 @@ const Directory = () => {
       
       {/* Premium Hero Banner */}
       <section className="bg-neo-teal border-4 border-black p-8 sm:p-12 shadow-neo-lg relative overflow-hidden">
-        <div className="absolute right-0 top-0 translate-x-12 -translate-y-12 w-64 h-64 bg-neo-pink border-4 border-black rotate-12 -z-0 opacity-20 pointer-events-none"></div>
+        <div className="absolute right-0 top-0 translate-x-12 -translate-y-12 w-64 h-64 bg-neo-pink border-4 border-black rotate-12 z-0 opacity-20 pointer-events-none"></div>
         <div className="relative z-10 max-w-2xl">
           <h2 className="font-display font-black text-4xl sm:text-6xl uppercase leading-none tracking-tight mb-4">
             LEVEL UP YOUR DESK SETUP.
@@ -80,7 +80,7 @@ const Directory = () => {
               onClick={handleResetFilters}
               className="w-full md:w-auto"
             >
-              <RotateCcw className="w-4 h-4 stroke-[3]" />
+              <RotateCcw className="w-4 h-4 stroke-3" />
               <span>Reset Filters</span>
             </NeoButton>
           )}
@@ -134,7 +134,7 @@ const Directory = () => {
           /* Empty Search/Filter State */
           <div className="bg-white border-4 border-black p-12 text-center shadow-neo-lg max-w-xl mx-auto space-y-6">
             <div className="mx-auto w-16 h-16 border-4 border-black bg-neo-pink flex items-center justify-center shadow-neo-sm">
-              <FilterX className="w-8 h-8 stroke-[3] text-black" />
+              <FilterX className="w-8 h-8 stroke-3 text-black" />
             </div>
             <div>
               <h3 className="font-display font-black text-2xl uppercase mb-2">
