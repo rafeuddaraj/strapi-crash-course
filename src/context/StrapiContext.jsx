@@ -1,4 +1,4 @@
-import React, { createContext, useContext, useState, useEffect } from "react";
+import { createContext, useContext, useEffect, useState } from "react";
 import { mockProducts } from "../mockData";
 
 const StrapiContext = createContext(null);
@@ -37,8 +37,7 @@ export const StrapiProvider = ({ children }) => {
     try {
       // Simulate network latency for catalog loading state
       await new Promise((resolve) => setTimeout(resolve, 600));
-      
-      // 🔌 STRAPI CONNECT: Replace this mock function with a real Strapi API fetch/axios call to go live instantly!
+
       setProducts(mockProducts);
     } catch (error) {
       console.error("Error fetching products:", error);
@@ -51,7 +50,7 @@ export const StrapiProvider = ({ children }) => {
   const getWishlist = async () => {
     if (!guestId) return;
     try {
-      // 🔌 STRAPI CONNECT: Replace this mock function with a real Strapi API fetch/axios call to go live instantly!
+
       const localData = localStorage.getItem(`pickhub_wishlist_${guestId}`);
       const items = localData ? JSON.parse(localData) : [];
       setWishlist(items);
@@ -64,7 +63,6 @@ export const StrapiProvider = ({ children }) => {
   const addToWishlist = async (product) => {
     if (!guestId) return;
     try {
-      // 🔌 STRAPI CONNECT: Replace this mock function with a real Strapi API fetch/axios call to go live instantly!
       const currentWishlist = [...wishlist];
       if (!currentWishlist.some((item) => item.id === product.id)) {
         const updated = [...currentWishlist, product];
@@ -80,7 +78,6 @@ export const StrapiProvider = ({ children }) => {
   const removeFromWishlist = async (productId) => {
     if (!guestId) return;
     try {
-      // 🔌 STRAPI CONNECT: Replace this mock function with a real Strapi API fetch/axios call to go live instantly!
       const updated = wishlist.filter((item) => item.id !== productId);
       setWishlist(updated);
       localStorage.setItem(`pickhub_wishlist_${guestId}`, JSON.stringify(updated));
@@ -93,7 +90,6 @@ export const StrapiProvider = ({ children }) => {
   const syncWishlistWithBackend = async (newItems) => {
     if (!guestId) return;
     try {
-      // 🔌 STRAPI CONNECT: Replace this mock function with a real Strapi API fetch/axios call to go live instantly!
       setWishlist(newItems);
       localStorage.setItem(`pickhub_wishlist_${guestId}`, JSON.stringify(newItems));
     } catch (error) {

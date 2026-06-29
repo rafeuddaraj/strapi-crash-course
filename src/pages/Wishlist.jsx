@@ -13,7 +13,7 @@ const Wishlist = () => {
       
       {/* Session and Wishlist Headers */}
       <section className="bg-neo-pink border-4 border-black p-8 sm:p-12 shadow-neo-lg relative overflow-hidden">
-        <div className="absolute right-0 top-0 translate-x-12 -translate-y-12 w-64 h-64 bg-neo-yellow border-4 border-black rotate-12 -z-0 opacity-20 pointer-events-none"></div>
+        <div className="absolute right-0 top-0 translate-x-12 -translate-y-12 w-64 h-64 bg-neo-yellow border-4 border-black rotate-12 z-0 opacity-20 pointer-events-none"></div>
         <div className="relative z-10">
           <div className="flex items-center gap-2 mb-3">
             <Link to="/" className="hover:underline flex items-center gap-1 font-display font-black text-xs uppercase text-black">
