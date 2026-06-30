@@ -1,5 +1,7 @@
-import React, { createContext, useContext, useEffect, useState } from "react";
-import { mockProducts } from "../mockData";
+import { createContext, useContext, useEffect, useState } from "react";
+
+const API_URL = import.meta.env.VITE_STRAPI_API_URL;
+const BASE_URL = API_URL.replace("/api", "");
 
 const StrapiContext = createContext(null);
 
@@ -27,9 +29,22 @@ export const StrapiProvider = ({ children }) => {
   const getProducts = async () => {
     setLoading(true);
     try {
-      // Simulate network latency for catalog loading state
-      await new Promise((resolve) => setTimeout(resolve, 600));
-      setProducts(mockProducts);
+      const res = await fetch(`${API_URL}/products?populate=*`);
+      const json = await res.json();
+
+      const mapped = json.data.map(item => ({
+        id: item.documentId,
+        name: item.name,
+        price: item.price,
+        description: item.description,
+        category: item.category,
+        image: item.image ? `${BASE_URL}${item.image.url}` : "",
+        rating: item.rating,
+        inStock: item.inStock,
+        features: item.features || [],
+      }))
+
+      setProducts(mapped);
     } catch (error) {
       console.error("Error fetching products:", error);
     } finally {
@@ -40,8 +55,26 @@ export const StrapiProvider = ({ children }) => {
   // 2. Fetch Wishlist Items for Guest User from localStorage
   const getWishlist = async () => {
     try {
-      const localData = localStorage.getItem(`pickhub_wishlist_${guestId}`);
-      const items = localData ? JSON.parse(localData) : [];
+      const res = await fetch(`${API_URL}/wishlist-items?filters[guestId][$eq]=${guestId}&populate[product][populate]=image`);
+      const json = await res.json();
+
+      const items = json.data.map(item => {
+        const prod = item.product;
+        if (!prod) return null;
+        return {
+          id: prod.documentId,
+          name: prod.name,
+          price: prod.price,
+          description: prod.description,
+          category: prod.category,
+          image: prod.image ? `${BASE_URL}${prod.image.url}` : "",
+          rating: prod.rating,
+          inStock: prod.inStock,
+          features: prod.features || [],
+          wishlistItemId: item.documentId
+        }
+      }).filter(Boolean);
+
       setWishlist(items);
     } catch (error) {
       console.error("Error loading wishlist:", error);
@@ -51,12 +84,15 @@ export const StrapiProvider = ({ children }) => {
   // 3. Add Item to Wishlist
   const addToWishlist = async (product) => {
     try {
-      const currentWishlist = [...wishlist];
-      if (!currentWishlist.some((item) => item.id === product.id)) {
-        const updated = [...currentWishlist, product];
-        setWishlist(updated);
-        localStorage.setItem(`pickhub_wishlist_${guestId}`, JSON.stringify(updated));
-      }
+      const res = await fetch(`${API_URL}/wishlist-items`, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          data: { guestId, product: product.id }
+        })
+      })
+
+      if (res.ok) getWishlist()
     } catch (error) {
       console.error("Error adding to wishlist:", error);
     }
@@ -64,10 +100,12 @@ export const StrapiProvider = ({ children }) => {
 
   // 4. Remove Item from Wishlist
   const removeFromWishlist = async (productId) => {
+    const item = wishlist.find(i => i.id === productId);
     try {
-      const updated = wishlist.filter((item) => item.id !== productId);
-      setWishlist(updated);
-      localStorage.setItem(`pickhub_wishlist_${guestId}`, JSON.stringify(updated));
+      const res = await fetch(`${API_URL}/wishlist-items/${item.wishlistItemId}`, {
+        method: "DELETE"
+      })
+      if (res.ok) setWishlist(prev => prev.filter(i => i.id !== productId));
     } catch (error) {
       console.error("Error removing from wishlist:", error);
     }
